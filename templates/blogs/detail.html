@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ post.title }} · 俊杰手记{% endblock %}
+{% block title %}{{ post.title }} · jj手记{% endblock %}
 {% block main %}
 <article class="narrow spaced reading">
   <div class="backline"><a class="back" href="{% url 'blogs:home' %}#posts"><svg aria-hidden="true"><use href="#arrow"/></svg>全部文章</a>
@@ -7,7 +7,13 @@
   </div>
   <h1>{{ post.title }}</h1>
   {% include 'blogs/meta.html' %}
-  <div class="prose">{{ post.text|linebreaks }}</div>
+  <div class="prose">
+    {% for kind, value in post.blocks %}
+      {% if kind == 'heading' %}<h2>{{ value }}</h2>
+      {% elif kind == 'code' %}<pre tabindex="0"><code>{{ value }}</code></pre>
+      {% else %}<p>{{ value|linebreaksbr }}</p>{% endif %}
+    {% endfor %}
+  </div>
   <div class="progress" aria-hidden="true"></div>
 </article>
 {% endblock %}

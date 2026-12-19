@@ -249,3 +249,29 @@ footer a svg { transform:rotate(-90deg) }
   .wrap { width:100% }
   .reading { padding-top:0 }
 }
+/* 账号入口与技术笔记 */
+.join,.switch a { display:inline-flex; align-items:center; justify-content:center; min-width:40px; min-height:44px; white-space:nowrap }
+.switch { color:var(--muted); font-size:15px; text-align:center }
+.switch a { color:var(--accent); margin-left:6px }
+.signup { padding-top:36px }
+.hint { color:var(--muted); font-size:13px; margin-top:6px }
+.prose h2 { margin:1.75em 0 .8em; color:var(--ink); font-size:clamp(21px,2vw,26px); letter-spacing:0 }
+.prose h2+p { margin-top:0 }
+.prose pre { background:var(--wash); border:1px solid var(--line); padding:18px 21px; border-radius:10px; overflow-x:auto; font:15px/1.7 var(--mono); tab-size:4 }
+.prose code { font:inherit }
+@media(max-width:620px){
+  .bar:has(.join) { gap:6px }
+  .bar:has(.join) .actions { gap:3px }
+  .bar:has(.join) .btn.small svg { display:none }
+  .bar:has(.join) .btn.small { padding-inline:12px }
+  .prose pre { padding:13px; font-size:13px; white-space:pre-wrap; overflow-wrap:anywhere }
+}
+@media(max-width:420px){
+  .bar:has(.join) nav { gap:11px }
+  .bar:has(.join) .brand { gap:4px; font-size:17px }
+  .bar:has(.join) .brand img { width:23px }
+}
+@media(max-width:370px){
+  .bar:has(.join) { flex-wrap:wrap; padding-top:6px; row-gap:0 }
+  .bar:has(.join) nav { order:3; width:100%; gap:23px; padding-bottom:6px }
+}

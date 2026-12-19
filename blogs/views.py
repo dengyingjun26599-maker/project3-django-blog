@@ -1,11 +1,26 @@
 from django.contrib import messages
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_safe
 
-from .forms import BlogPostForm
+from .forms import BlogPostForm, SignupForm
 from .models import BlogPost
+
+
+@require_http_methods(["GET", "POST"])
+def signup(request):
+    if request.user.is_authenticated:
+        return redirect("blogs:mine")
+    form = SignupForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        # UserCreationForm 校验两次密码并保存密码哈希，不开放后台权限字段。
+        user = form.save()
+        login(request, user)
+        messages.success(request, "注册成功，现在可以写文章了。")
+        return redirect("blogs:mine")
+    return render(request, "registration/signup.html", {"form": form})
 
 
 @require_safe

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}注册账号 · jj手记{% endblock %}
+{% block main %}
+<section class="signin signup spaced">
+  <p class="kicker">jj手记</p>
+  <h1>注册账号</h1>
+  <p class="subtitle">注册后自动登录，即可发布自己的文章。</p>
+  <form method="post" class="editor">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label for="{{ form.username.id_for_label }}">用户名</label>
+    {{ form.username }}
+    <p class="hint">最多 30 个字符，发布文章时会公开显示。</p>
+    {{ form.username.errors }}
+    <label for="{{ form.password1.id_for_label }}">密码</label>
+    {{ form.password1 }}
+    <p class="hint">至少 8 位，避免纯数字、常见密码或与用户名过于相似。</p>
+    {{ form.password1.errors }}
+    <label for="{{ form.password2.id_for_label }}">确认密码</label>
+    {{ form.password2 }}{{ form.password2.errors }}
+    <button class="btn" type="submit">注册并登录</button>
+  </form>
+  <p class="switch">已有账号？<a href="{% url 'login' %}">直接登录</a></p>
+</section>
+{% endblock %}

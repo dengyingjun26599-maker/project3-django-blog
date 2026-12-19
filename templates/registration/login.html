@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}作者登录 · 俊杰手记{% endblock %}
+{% block title %}作者登录 · jj手记{% endblock %}
 {% block main %}
 <section class="signin spaced">
   <p class="kicker">JUNJIE DENG</p>
@@ -15,6 +15,6 @@
     {{ form.password }}{{ form.password.errors }}
     <button class="btn">登录</button>
   </form>
-  <a class="back" href="{% url 'blogs:home' %}"><svg aria-hidden="true"><use href="#arrow"/></svg>返回首页阅读</a>
+  <p class="switch">还没有账号？<a href="{% url 'signup' %}">注册账号</a></p>
 </section>
 {% endblock %}

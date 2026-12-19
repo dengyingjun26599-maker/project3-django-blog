@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 俊杰手记{% endblock %}
+{% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · jj手记{% endblock %}
 {% block main %}
 <section class="narrow spaced">
   <p class="kicker">{{ user.username }}</p>
@@ -10,6 +10,7 @@
     {{ form.title }}{{ form.title.errors }}
     <label for="{{ form.text.id_for_label }}">正文</label>
     {{ form.text }}{{ form.text.errors }}
+    <p class="hint">小标题以 <code>## </code> 加空格开头。代码块前后各用一行 <code>```</code> 包围。</p>
     <div class="footline"><span id="counter"></span><span>所有访客可读</span></div>
     <div class="buttons"><button class="btn" type="submit">{% if post %}保存修改{% else %}发布文章{% endif %}</button>
       <a href="{% if post %}{% url 'blogs:detail' post.pk %}{% else %}{% url 'blogs:mine' %}{% endif %}">取消</a>

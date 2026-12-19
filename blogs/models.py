@@ -26,6 +26,30 @@ class BlogPost(models.Model):
         return self.title
 
     @property
+    def blocks(self):
+        """分离标题、代码和正文。内容交给模板自动转义，不把用户输入当 HTML。"""
+        lines = []
+        in_code = False
+        for line in self.text.splitlines():
+            if line.strip().startswith("```"):
+                if lines:
+                    yield ("code" if in_code else "text"), "\n".join(lines)
+                lines = []
+                in_code = not in_code
+            elif in_code:
+                lines.append(line)
+            elif not line.strip() or line.startswith("## "):
+                if lines:
+                    yield "text", "\n".join(lines)
+                    lines = []
+                if line.startswith("## "):
+                    yield "heading", line[3:]
+            else:
+                lines.append(line)
+        if lines:
+            yield ("code" if in_code else "text"), "\n".join(lines)
+
+    @property
     def excerpt(self):
         """优先显示首段中的完整句子，避免在列表里截断一个短句。"""
         first = self.text.strip().partition("\n")[0].strip()

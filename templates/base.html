@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}俊杰手记 · 邓俊杰的技术博客{% endblock %}</title>
+  <title>{% block title %}jj手记 · 邓俊杰的技术博客{% endblock %}</title>
   <link rel="icon" href="{% static 'mark.svg' %}" type="image/svg+xml">
   <script>
     // 在绘制页面之前读取偏好，避免翻页时闪白。
@@ -26,7 +26,7 @@
   </svg>
   <header class="topbar">
     <div class="wrap bar">
-      <a class="brand" href="{% url 'blogs:home' %}"><img src="{% static 'mark.svg' %}" width="32" height="32" alt="">俊杰手记</a>
+      <a class="brand" href="{% url 'blogs:home' %}"><img src="{% static 'mark.svg' %}" width="32" height="32" alt="">jj手记</a>
       {% with view=request.resolver_match.url_name %}
       <nav aria-label="主导航">
         <a href="{% url 'blogs:home' %}#posts" {% if view == 'home' or view == 'detail' %}aria-current="page"{% endif %}>文章</a>
@@ -46,8 +46,11 @@
             <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>退出登录</button></form>
           </div>
         </details>
-        {% elif view != 'login' %}
+        {% else %}
+        {% if view != 'signup' %}<a class="join" href="{% url 'signup' %}">注册</a>{% endif %}
+        {% if view != 'login' %}
         <a class="btn small" href="{% url 'login' %}{% if view == 'detail' %}?next={{ request.path|urlencode }}{% endif %}">登录 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        {% endif %}
         {% endif %}
       </div>
       {% endwith %}
