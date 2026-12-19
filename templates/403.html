@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}没有编辑权限 · 俊杰手记{% endblock %}
+{% block main %}
+<section class="narrow spaced denied">
+  <p class="kicker">403 · 禁止访问</p>
+  <h1>你没有这篇文章的编辑权限</h1>
+  {% if post %}<p>《{{ post.title }}》由 <strong>{{ post.owner.username }}</strong> 发布。你当前登录的账号是 <strong>{{ user.username }}</strong>，只能编辑自己的文章。</p>
+  <div class="buttons"><a class="btn" href="{% url 'blogs:detail' post.pk %}">阅读原文</a><a href="{% url 'blogs:mine' %}">我的文章 →</a></div>
+  {% else %}<a href="{% url 'blogs:home' %}">← 返回首页</a>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}作者登录 · 俊杰手记{% endblock %}
+{% block main %}
+<section class="signin">
+  <div class="login-art"><p class="kicker">JUNJIE’S FIELD NOTES</p><img src="{% static 'landscape.svg' %}" alt=""></div>
+  <div>
+    <h1>作者登录</h1>
+    <p class="subtitle">{% if next %}请先登录，随后将返回原页面。{% else %}登录后可以发布和修改自己的文章。{% endif %}</p>
+    <form method="post" class="editor">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<p class="error" role="alert">用户名或密码有误，请重新输入。</p>{% endif %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <label for="{{ form.username.id_for_label }}">用户名</label>
+      {{ form.username }}{{ form.username.errors }}
+      <label for="{{ form.password.id_for_label }}">密码</label>
+      {{ form.password }}{{ form.password.errors }}
+      <button class="btn">登录</button>
+    </form>
+    <a class="back" href="{% url 'blogs:home' %}">← 返回首页阅读</a>
+  </div>
+</section>
+{% endblock %}

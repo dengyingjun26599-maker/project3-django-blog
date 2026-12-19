@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}我的文章 · 俊杰手记{% endblock %}
+{% block main %}
+<section class="spaced">
+  <p class="kicker">{{ user.username }}</p>
+  <div class="section-head"><h1>我的文章<small>{{ posts|length|stringformat:"02d" }}</small></h1></div>
+  {% include 'blogs/list.html' %}
+</section>
+{% endblock %}

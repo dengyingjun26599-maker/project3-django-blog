@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}俊杰手记{% endblock %}</title>
+  <link rel="icon" href="{% static 'mark.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+  <script defer src="{% static 'site.js' %}"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="{% url 'blogs:home' %}"><img src="{% static 'mark.svg' %}" alt="" width="37" height="37">俊杰手记</a>
+      {% with view=request.resolver_match.url_name %}
+      <nav aria-label="主导航">
+        <a href="{% url 'blogs:home' %}" {% if view == 'home' or view == 'detail' %}aria-current="page"{% endif %}>文章</a>
+        <a href="{% url 'blogs:about' %}" {% if view == 'about' %}aria-current="page"{% endif %}>关于我</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'blogs:mine' %}" {% if view == 'mine' %}aria-current="page"{% endif %}>我的文章</a>
+        {% endif %}
+      </nav>
+      <div class="actions">
+      {% if user.is_authenticated %}
+        <a class="btn small" href="{% url 'blogs:create' %}"><span aria-hidden="true">＋</span> 写文章</a>
+        <details class="account">
+          <summary>{{ user.username|truncatechars:12 }} <span aria-hidden="true">⌄</span></summary>
+          <div class="menu">
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}">管理后台</a>{% endif %}
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>退出登录</button></form>
+          </div>
+        </details>
+      {% else %}
+        {% if view != "login" %}<a class="btn small outline" href="{% url 'login' %}{% if view == 'detail' %}?next={{ request.path|urlencode }}{% endif %}">登录 <span aria-hidden="true">↗</span></a>{% endif %}
+      {% endif %}
+      </div>
+      {% endwith %}
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {% for message in messages %}<p class="notice narrow" role="status">{{ message }}</p>{% endfor %}
+    {% block main %}{% endblock %}
+  </main>
+  <footer class="wrap"><span>© {% now "Y" %} 邓俊杰</span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+*.sqlite3*
+*.py[cod]
+__pycache__/
+.venv/
+venv/
+.env*
+.idea/
+.vscode/
+.DS_Store
+.demo-accounts*
+.secret-key*
+*.log
+*.pdf
+staticfiles/

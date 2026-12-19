@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 俊杰手记{% endblock %}
+{% block main %}
+<section class="narrow spaced">
+  <p class="kicker">{{ user.username }}</p>
+  <h1>{% if post %}编辑文章{% else %}写文章{% endif %}</h1>
+  <form method="post" class="editor">
+    {% csrf_token %}{{ form.non_field_errors }}
+    <label for="{{ form.title.id_for_label }}">标题</label>
+    {{ form.title }}{{ form.title.errors }}
+    <label for="{{ form.text.id_for_label }}">正文</label>
+    {{ form.text }}{{ form.text.errors }}
+    <div class="footline"><span id="counter"></span><span>所有访客可读</span></div>
+    <div class="buttons"><button class="btn" type="submit">{% if post %}保存修改{% else %}发布文章{% endif %}</button>
+      <a href="{% if post %}{% url 'blogs:detail' post.pk %}{% else %}{% url 'blogs:mine' %}{% endif %}">取消</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} · 俊杰手记{% endblock %}
+{% block main %}
+<article class="narrow spaced reading">
+  <div class="backline"><a href="{% url 'blogs:home' %}#posts">← 全部文章</a>
+    {% if user.id == post.owner_id %}<a class="text-btn" href="{% url 'blogs:edit' post.pk %}">编辑文章</a>{% endif %}
+  </div>
+  <h1>{{ post.title }}</h1>
+  {% include 'blogs/meta.html' %}
+  <div class="prose">{{ post.text|linebreaks }}</div>
+</article>
+{% endblock %}
