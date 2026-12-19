@@ -38,6 +38,16 @@ class BlogTests(TestCase):
     def test_about_page_is_public(self):
         self.assertTemplateUsed(self.client.get(reverse("blogs:about")), "blogs/about.html")
 
+    def test_index_excerpt_preserves_decimal_and_full_article(self):
+        first = "这一次验证集的分类准确率为 95.6%。"
+        rest = "这句话只出现在详情页。"
+        self.article.text = first + rest
+        self.article.save()
+        index = self.client.get(reverse("blogs:home"))
+        self.assertContains(index, first)
+        self.assertNotContains(index, rest)
+        self.assertContains(self.client.get(self.article.get_absolute_url()), first + rest)
+
     def test_search_matches_title_or_body(self):
         for query, expected in [
             ("  numpy  ", [self.article]),

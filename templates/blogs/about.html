@@ -1,15 +1,14 @@
 {% extends 'base.html' %}
-{% load static %}
 {% block title %}关于我 · 俊杰手记{% endblock %}
 {% block main %}
-<section class="narrow spaced reading about">
-  <p class="kicker">ABOUT THE AUTHOR</p>
-  <h1>我是邓俊杰。</h1>
+<section class="narrow spaced about">
+  <p class="kicker">ABOUT</p>
+  <h1>我是邓俊杰<span class="cursor" aria-hidden="true"></span></h1>
   <div class="prose">
     <p>我在学人工智能，喜欢把课上的问题写成一小段能运行的 Python 代码。有时是一张图该怎样拆开，有时是两种分类器为什么会画出不同的边界。</p>
-    <img src="{% static 'landscape.svg' %}" alt="">
-    <p>写下这些手记时，我尽量给每个结论配一组可以复核的数字。你可以从<a href="{% url 'blogs:home' %}?q=NumPy#posts">图像编码</a>开始，或看看<a href="{% url 'blogs:home' %}?q=鸢尾花#posts">鸢尾花分类实验</a>。</p>
-    <p>这个博客用 Django 和 SQLite 搭建。所有文章都可以直接阅读，登录的作者可以在这里发布和修改自己的笔记。</p>
+    <p>写下这些手记时，我尽量给每个结论配一组可以复核的数字。你可以从<a href="{% url 'blogs:home' %}?q=NumPy#posts">图像编码</a>开始，或看看<a href="{% url 'blogs:home' %}?q=分类#posts">分类实验</a>。</p>
+    <p>这个博客用 Django 和 SQLite 搭建。所有文章都可以直接阅读，登录的作者可以发布和修改自己的笔记。</p>
   </div>
+  <a class="back" href="{% url 'blogs:home' %}#posts"><svg aria-hidden="true"><use href="#arrow"/></svg>全部文章</a>
 </section>
 {% endblock %}

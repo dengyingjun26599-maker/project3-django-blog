@@ -1,23 +1,25 @@
 {% extends 'base.html' %}
-{% load static %}
 {% block main %}
 <section class="hero">
-  <div>
-    <p class="kicker">JUNJIE’S FIELD NOTES</p>
-    <h1>你好，我是邓俊杰<span>。</span></h1>
-    <p>我在学人工智能，喜欢用 Python 做小实验。<br class="desktop">这里记录我调试模型的过程，也分享图表里的故事。</p>
+  <div class="intro">
+    <p class="kicker">JUNJIE DENG</p>
+    <h1>你好，我是邓俊杰<span class="cursor" aria-hidden="true"></span></h1>
+    <p>我在学人工智能，喜欢用 Python 做实验。<br>这里分享图像编码、机器学习和可视化笔记。</p>
   </div>
-  <img src="{% static 'landscape.svg' %}" alt="" width="550" height="264">
+  <svg class="orbit" viewBox="-222 -135 444 270" aria-hidden="true"></svg>
 </section>
-<section id="posts">
+<section id="posts" aria-labelledby="index-title">
   <div class="section-head">
-    <h2>{% if q %}搜索结果{% else %}全部文章{% endif %}<small>{{ posts|length|stringformat:"02d" }}</small></h2>
+    <h2 id="index-title"><span>{% if q %}搜索结果{% else %}全部文章{% endif %}</span><small>{{ posts|length|stringformat:"02d" }}</small></h2>
     <form class="search" method="get" action="{% url 'blogs:home' %}#posts" role="search">
-      <button aria-label="搜索"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-      <input aria-label="搜索文章" type="search" name="q" value="{{ q }}" placeholder="搜索文章…" maxlength="120">
-      {% if q %}<a href="{% url 'blogs:home' %}#posts">清除</a>{% endif %}
+      <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+      <input aria-label="搜索文章" type="search" name="q" value="{{ q }}" placeholder="搜索文章" maxlength="120" autocomplete="off">
+      <kbd aria-hidden="true" hidden>/</kbd>
+      <a href="{% url 'blogs:home' %}#posts" aria-label="清除搜索" title="清除搜索" class="clear" {% if not q %}hidden{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a>
     </form>
   </div>
-  {% include 'blogs/list.html' %}
+  <p class="search-status" role="status"></p>
+  <span id="result-count" class="sr-only" role="status"></span>
+  <div id="entries">{% include 'blogs/list.html' %}</div>
 </section>
 {% endblock %}

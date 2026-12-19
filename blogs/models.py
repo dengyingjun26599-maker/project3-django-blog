@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
@@ -22,6 +24,15 @@ class BlogPost(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def excerpt(self):
+        """优先显示首段中的完整句子，避免在列表里截断一个短句。"""
+        first = self.text.strip().partition("\n")[0].strip()
+        for end in re.finditer(r"[。！？][”’」]?|[.!?](?=\s|$)", first):
+            if end.end() >= 16:
+                return first[:end.end()]
+        return first
 
     def get_absolute_url(self):
         return reverse("blogs:detail", args=[self.pk])

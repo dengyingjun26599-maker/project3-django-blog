@@ -1,1 +1,1 @@
-<div class="meta"><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y 年 n 月 j 日" }}</time><i></i>{% if post.owner.username == 'admin' %}邓俊杰{% else %}{{ post.owner.username }}{% endif %}</div>
+<div class="meta">{% if post.owner.username == 'admin' %}邓俊杰{% else %}{{ post.owner.username }}{% endif %}<i></i><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y.m.d" }}</time></div>

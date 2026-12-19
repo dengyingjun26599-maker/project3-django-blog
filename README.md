@@ -20,6 +20,13 @@ python -m venv .venv
 
 macOS 或 Linux 可用 `python3 -m venv .venv`，其余命令把解释器改成 `.venv/bin/python`。如端口已占用，可将最后一行的 8000 换成 8001，访问对应端口。
 
+## 阅读与操作
+
+- 按 `/` 聚焦搜索框，输入关键词筛选标题和正文。按 Esc 清除关键词，再按一次移出焦点。关闭 JavaScript 后仍可按回车搜索。
+- 月亮或太阳按钮切换深浅配色。默认跟随初次访问时的系统偏好，手动选择保存在本机浏览器。
+- 首页的蓝色线稿由 49 个椭圆组成，呼应图像编码笔记里的 49 个分块。启用系统减弱动态效果后线稿保持静止。窄屏收起线稿，保留阅读和写作空间。
+- 阅读长文时，页面上沿显示滚动进度。博客使用系统字体，无需在线字体、图片或前端框架。
+
 ## 账号及初始文章
 
 `prepare_demo` 首次创建本地账号，随机密码写入本机项目根目录的 `.demo-accounts.json`，可在编辑器中打开。用户名对应的值是该账号的初始密码。请勿分享这个文件、数据库或 `.secret-key`。所有这些文件已被 Git 忽略。登录后点击右上角用户名可退出。
@@ -49,7 +56,7 @@ macOS 或 Linux 可用 `python3 -m venv .venv`，其余命令把解释器改成 
 | `blogs/models.py` | BlogPost 保存标题、正文、自动创建时间和作者，先按时间再按主键降序排列 |
 | `blogs/forms.py`、`blogs/views.py` | 表单只接收标题和正文。新增时由会话指定作者，编辑前检查作者并绑定原记录 |
 | `blogs/admin.py` | 后台录入及对象级修改和删除权限 |
-| `templates/`、`static/` | 响应式模板、原创 SVG 插图、样式和字数提示 |
+| `templates/`、`static/` | 响应式模板、椭圆线稿、深浅主题、搜索和字数提示 |
 | `blogs/management/commands/prepare_demo.py` | 准备本地演示数据 |
 | `blogs/tests.py`、`blogs/test_demo.py` | 访问控制、表单、搜索、后台、初始化测试 |
 
@@ -59,4 +66,4 @@ python manage.py makemigrations --check --dry-run
 python manage.py test blogs -v 2
 ```
 
-测试使用独立数据库。预期通过 19 项测试。此项目面向本地课程演示，默认开启调试模式，服务绑定本机回环地址。
+测试使用独立数据库。预期通过 20 项测试。此项目面向本地课程演示，默认开启调试模式，服务绑定本机回环地址。
